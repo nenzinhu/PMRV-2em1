@@ -1,5 +1,7 @@
 'use client';
 
+import type React from 'react';
+
 import { useRef } from 'react';
 import { gsap, prefersReducedMotion, registerGsap, useGSAP } from '@/lib/gsap-register';
 
@@ -15,7 +17,7 @@ const ROTULOS = {
   salvar: 'Finalizar ocorrência',
 };
 
-export default function PageStage({ aba, children }) {
+export default function PageStage({ aba, children }: { aba: string; children: React.ReactNode }) {
   const stageRef = useRef(null);
 
   useGSAP(
@@ -29,8 +31,8 @@ export default function PageStage({ aba, children }) {
 
       gsap.fromTo(
         el,
-        { autoAlpha: 0, y: 22 },
-        { autoAlpha: 1, y: 0, duration: 0.48, ease: 'pmrv' }
+        { autoAlpha: 0, y: 22, scale: 0.995 },
+        { autoAlpha: 1, y: 0, scale: 1, duration: 0.48, ease: 'pmrv' }
       );
 
       const cards = el.querySelectorAll('.ds-card, .ds-card-danger, .estilo-glass');

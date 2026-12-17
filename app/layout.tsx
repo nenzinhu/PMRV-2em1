@@ -1,7 +1,9 @@
+import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 import SWRegister from '@/components/SWRegister';
 import './globals.css';
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'POLICIA MILITAR RODOVIARIA ESTADUAL DE SC',
   description: 'Sistema de Relatórios da Polícia Militar Rodoviária de Santa Catarina',
   applicationName: 'PMRV-SC PADRONIZAÇÃO',
@@ -12,7 +14,7 @@ export const metadata = {
   },
 };
 
-export default function RootLayout({ children }) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR">
       <head>
