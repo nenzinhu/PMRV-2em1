@@ -3,6 +3,15 @@
 import { useEffect, useRef } from 'react';
 import { isInteractiveTarget, pointFromEvent, swipeDirection } from '@/lib/swipe';
 
+type UseSwipeOptions = {
+  onSwipeLeft?: () => void;
+  onSwipeRight?: () => void;
+  threshold?: number;
+  preventScrollOnSwipe?: boolean;
+  allowMouse?: boolean;
+  enabled?: boolean;
+};
+
 export function useSwipe({
   onSwipeLeft,
   onSwipeRight,
@@ -10,7 +19,7 @@ export function useSwipe({
   preventScrollOnSwipe = false,
   allowMouse = false,
   enabled = true,
-} = {}) {
+}: UseSwipeOptions = {}) {
   const start = useRef(null);
   const last = useRef(null);
   const moving = useRef(false);

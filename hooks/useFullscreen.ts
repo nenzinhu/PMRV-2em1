@@ -2,14 +2,26 @@
 
 import { useEffect, useRef, useState } from 'react';
 
+type FullscreenDocument = Document & {
+  webkitFullscreenElement?: Element | null;
+  msFullscreenElement?: Element | null;
+  webkitExitFullscreen?: () => Promise<void>;
+  msExitFullscreen?: () => Promise<void>;
+};
+
+type FullscreenElement = HTMLElement & {
+  webkitRequestFullscreen?: () => Promise<void>;
+  msRequestFullscreen?: () => Promise<void>;
+};
+
 export function useFullscreen() {
-  const elRef = useRef(null);
+  const elRef = useRef<FullscreenElement | null>(null);
   const [active, setActive] = useState(false);
 
   useEffect(() => {
     if (typeof document === 'undefined') return;
     const onFullscreenChange = () => {
-      const full = !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+      const full = !!((document as FullscreenDocument).fullscreenElement || (document as FullscreenDocument).webkitFullscreenElement || (document as FullscreenDocument).msFullscreenElement);
       setActive(full);
     };
     document.addEventListener('fullscreenchange', onFullscreenChange);
@@ -37,8 +49,8 @@ export function useFullscreen() {
   const exit = async () => {
     try {
       if (document.exitFullscreen) await document.exitFullscreen();
-      else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
-      else if (document.msExitFullscreen) await document.msExitFullscreen();
+      else if ((document as FullscreenDocument).webkitExitFullscreen) await (document as FullscreenDocument).webkitExitFullscreen!();
+      else if ((document as FullscreenDocument).msExitFullscreen) await (document as FullscreenDocument).msExitFullscreen!();
     } catch (e) {
       console.error(e);
     }

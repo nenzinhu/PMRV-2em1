@@ -2,8 +2,15 @@
 
 import { useEffect, useState } from 'react';
 
+type BeforeInstallPromptEvent = Event & {
+  prompt: () => void;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+};
+
+type NavigatorWithStandalone = Navigator & { standalone?: boolean };
+
 export function useInstallPWA() {
-  const [deferredPrompt, setDeferredPrompt] = useState(null);
+  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [isInstalled, setIsInstalled] = useState(false);
   const [isStandalone, setIsStandalone] = useState(false);
   const [supportsInstall, setSupportsInstall] = useState(false);
@@ -13,7 +20,7 @@ export function useInstallPWA() {
 
     const standalone =
       window.matchMedia('(display-mode: standalone)').matches ||
-      (window.navigator && window.navigator.standalone === true);
+      ((window.navigator as NavigatorWithStandalone)?.standalone === true);
     setIsStandalone(standalone);
     setIsInstalled(standalone);
 
